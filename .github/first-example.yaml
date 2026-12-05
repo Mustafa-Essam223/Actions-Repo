@@ -5,9 +5,14 @@ jobs:
     name: first-job
     runs-on: ubuntu-latest
     steps: 
+      - name: Vaidating Repository
+        uses: actions/checkout@v4
+
       - name: Welcome to my first workflow
         run: echo "Hello World"
+      
       - name: List files in the current directory
         run: ls -la
+      
       - name: Show current directory
         run: pwd
