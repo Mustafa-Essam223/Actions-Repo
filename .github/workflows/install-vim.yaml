@@ -1,0 +1,15 @@
+name: Install Vim
+on: push 
+jobs: 
+  Installation-Job:
+    name: Installation-Job
+    runs-on: ubuntu-latest
+    steps: 
+      - name: Vaidating Repository
+        uses: actions/checkout@v4
+
+      - name: Welcome to my first workflow
+        run: | 
+          sudo apt-get update
+          sudo apt-get install vim -y
+          vim --version
