@@ -1,0 +1,13 @@
+name: my-first-workflow
+on: push 
+jobs: 
+  first-job:
+    name: first-job
+    runs-on: ubuntu-latest
+    steps: 
+      - name: Welcome to my first workflow
+        run: echo "Hello World"
+      - name: List files in the current directory
+        run: ls -la
+      - name: Show current directory
+        run: pwd
