@@ -1,6 +1,6 @@
 name: my-first-workflow
 on: push 
-Jobs: 
+jobs: 
   first-job:
     name: first-job
     runs-on: ubuntu-latest
