@@ -1,4 +1,4 @@
-name: Install Vim
+name: Install Dependencies
 on: push 
 jobs: 
   Installation-Job:
@@ -8,8 +8,7 @@ jobs:
       - name: Vaidating Repository
         uses: actions/checkout@v4
 
-      - name: Welcome to my first workflow
-        run: | 
-          sudo apt-get update
-          sudo apt-get install vim -y
-          vim --version
+      - name: Installing Dependencies
+        run: |
+          chmod +x ./install-dependencies.sh
+          ./install-dependencies.sh  
