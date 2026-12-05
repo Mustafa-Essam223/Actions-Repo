@@ -7,8 +7,9 @@ jobs:
     steps: 
       - name: Vaidating Repository
         uses: actions/checkout@v4
-
+      - name: Showing Current Directory
+        run: pwd 
       - name: Installing Dependencies
         run: |
           chmod +x ./install-dependencies.sh
-          ./install-dependencies.sh  
+          sh ./install-dependencies.sh  
