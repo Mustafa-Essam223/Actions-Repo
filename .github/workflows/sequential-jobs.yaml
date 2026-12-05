@@ -1,0 +1,34 @@
+name: Sequential Jobs
+on: push
+jobs:
+    Build-Job:
+        name: Build-Job
+        runs-on: ubuntu-latest
+        steps:
+            - name: Validating Repository
+              run: echo "Validating Repository" > output.txt
+            - name: Uploading Output File 
+              uses: actions/upload-artifact@v3
+              with:
+                name: output-file
+                path: output.txt
+    Test-Job:
+        name: Test-Job
+        needs: Build-Job
+        runs-on: ubuntu-latest
+        steps: 
+            - name: Download the ouput file
+              uses: actions/download-artifact@v3
+              with:
+                name: output-file
+    Deploy-Job:
+        name: Deploy-Job
+        needs: Test-Job
+        runs-on: ubuntu-latest
+        steps: 
+            - name: Download the ouput file
+              uses: actions/download-artifact@v3
+              with:
+                name: output-file
+                path: output.txt
+    
