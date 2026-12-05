@@ -8,17 +8,17 @@ jobs:
             - name: Validating Repository
               run: echo "Validating Repository" > output.txt
             - name: Uploading Output File 
-              uses: actions/upload-artifact@v3
+              uses: actions/upload-artifact@v7
               with:
                 name: output-file
                 path: output.txt
-    Test-Job:
+    Test-Job:   
         name: Test-Job
         needs: Build-Job
         runs-on: ubuntu-latest
         steps: 
             - name: Download the ouput file
-              uses: actions/download-artifact@v3
+              uses: actions/download-artifact@v7
               with:
                 name: output-file
     Deploy-Job:
@@ -27,7 +27,7 @@ jobs:
         runs-on: ubuntu-latest
         steps: 
             - name: Download the ouput file
-              uses: actions/download-artifact@v3
+              uses: actions/download-artifact@v7
               with:
                 name: output-file
                 path: output.txt
